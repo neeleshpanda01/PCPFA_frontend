@@ -134,40 +134,27 @@ function DashboardPage() {
     navigate('/login');
   };
 
-  const containerStyle = { padding: '20px', maxWidth: '1200px', margin: '0 auto' };
-  const headerStyle = { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' };
-  const statsRowStyle = { display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' };
-  const statCardStyle = { padding: '16px', background: '#fff', border: '1px solid #ddd', borderRadius: '6px', minWidth: '120px', textAlign: 'center' };
-  const controlsStyle = { display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '20px', alignItems: 'center' };
-  const inputStyle = { padding: '8px', border: '1px solid #ccc', borderRadius: '4px' };
-  const btnStyle = { padding: '8px 16px', background: '#333', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' };
-  const cardStyle = { padding: '12px', background: '#fff', border: '1px solid #ddd', borderRadius: '6px', marginBottom: '8px' };
-  const badgeStyle = (color) => ({ display: 'inline-block', padding: '2px 8px', borderRadius: '12px', fontSize: '12px', background: color, color: '#fff', marginRight: '6px' });
-
-  const statusColors = { open: '#e67e22', 'in-progress': '#3498db', testing: '#9b59b6', resolved: '#27ae60', closed: '#95a5a6' };
-  const priorityColors = { low: '#95a5a6', medium: '#f39c12', high: '#e74c3c', critical: '#c0392b' };
-
   return (
-    <div style={containerStyle}>
-      <div style={headerStyle}>
+    <div>
+      <div>
         <div>
-          <h2 style={{ margin: 0 }}>Issue Tracker Dashboard</h2>
+          <h2>Issue Tracker Dashboard</h2>
           {currentUser && (
-            <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#666' }}>
+            <p>
               Logged in as: {currentUser.name} ({currentUser.role})
             </p>
           )}
         </div>
-        <div style={{ display: 'flex', gap: '8px' }}>
-          <button data-testid="sync-btn" onClick={handleSync} disabled={syncing} style={btnStyle}>
+        <div>
+          <button data-testid="sync-btn" onClick={handleSync} disabled={syncing}>
             {syncing ? 'Syncing...' : 'Sync Data'}
           </button>
-          <button onClick={handleLogout} style={{ ...btnStyle, background: '#999' }}>Logout</button>
+          <button onClick={handleLogout}>Logout</button>
         </div>
       </div>
 
       {syncResult && (
-        <div style={{ padding: '12px', background: syncResult.success ? '#d4edda' : '#f8d7da', borderRadius: '6px', marginBottom: '16px' }}>
+        <div>
           {syncResult.success
             ? `Sync complete - Fetched: ${syncResult.data?.totalFetched}, Inserted: ${syncResult.data?.inserted}, Duplicates: ${syncResult.data?.duplicates}, Rejected: ${syncResult.data?.rejected}`
             : `Sync failed: ${syncResult.message}`
@@ -176,19 +163,19 @@ function DashboardPage() {
       )}
 
       {stats && isAdminOrManager && (
-        <div style={statsRowStyle}>
-          <div style={statCardStyle}><div style={{ fontSize: '24px', fontWeight: '600' }}>{stats.totalIssues || 0}</div><div>Total Issues</div></div>
-          <div style={statCardStyle}><div style={{ fontSize: '24px', fontWeight: '600' }}>{stats.byStatus?.open || 0}</div><div>Open</div></div>
-          <div style={statCardStyle}><div style={{ fontSize: '24px', fontWeight: '600' }}>{stats.byStatus?.['in-progress'] || 0}</div><div>In Progress</div></div>
-          <div style={statCardStyle}><div style={{ fontSize: '24px', fontWeight: '600' }}>{stats.byStatus?.testing || 0}</div><div>Testing</div></div>
-          <div style={statCardStyle}><div style={{ fontSize: '24px', fontWeight: '600' }}>{stats.byStatus?.resolved || 0}</div><div>Resolved</div></div>
-          <div style={statCardStyle}><div style={{ fontSize: '24px', fontWeight: '600' }}>{stats.byStatus?.closed || 0}</div><div>Closed</div></div>
-          <div style={statCardStyle}><div style={{ fontSize: '24px', fontWeight: '600' }}>{stats.totalProjects || 0}</div><div>Projects</div></div>
-          <div style={statCardStyle}><div style={{ fontSize: '24px', fontWeight: '600' }}>{stats.totalUsers || 0}</div><div>Users</div></div>
+        <div>
+          <div><div>{stats.totalIssues || 0}</div><div>Total Issues</div></div>
+          <div><div>{stats.byStatus?.open || 0}</div><div>Open</div></div>
+          <div><div>{stats.byStatus?.['in-progress'] || 0}</div><div>In Progress</div></div>
+          <div><div>{stats.byStatus?.testing || 0}</div><div>Testing</div></div>
+          <div><div>{stats.byStatus?.resolved || 0}</div><div>Resolved</div></div>
+          <div><div>{stats.byStatus?.closed || 0}</div><div>Closed</div></div>
+          <div><div>{stats.totalProjects || 0}</div><div>Projects</div></div>
+          <div><div>{stats.totalUsers || 0}</div><div>Users</div></div>
         </div>
       )}
 
-      <div style={controlsStyle}>
+      <div>
         <input
           data-testid="search-input"
           type="text"
@@ -196,15 +183,13 @@ function DashboardPage() {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           onKeyDown={handleSearchKeyDown}
-          style={{ ...inputStyle, flex: '1', minWidth: '200px' }}
         />
-        <button onClick={handleSearch} style={btnStyle}>Search</button>
+        <button onClick={handleSearch}>Search</button>
 
         <select
           data-testid="filter-status"
           value={filterStatus}
           onChange={(e) => setFilterStatus(e.target.value)}
-          style={inputStyle}
         >
           <option value="">All Status</option>
           <option value="open">Open</option>
@@ -218,7 +203,6 @@ function DashboardPage() {
           data-testid="filter-priority"
           value={filterPriority}
           onChange={(e) => setFilterPriority(e.target.value)}
-          style={inputStyle}
         >
           <option value="">All Priority</option>
           <option value="low">Low</option>
@@ -231,7 +215,6 @@ function DashboardPage() {
           <button
             data-testid="add-task-btn"
             onClick={() => { setEditingIssue(null); setShowModal(true); }}
-            style={btnStyle}
           >
             + Add Issue
           </button>
@@ -241,25 +224,24 @@ function DashboardPage() {
       <div>
         {items.length === 0 && <p>No issues found.</p>}
         {items.map((issue) => (
-          <div key={issue._id} style={cardStyle}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+          <div key={issue._id}>
+            <div>
               <div>
-                <div style={{ fontWeight: '600', marginBottom: '4px' }}>{issue.title}</div>
-                <div style={{ fontSize: '13px', color: '#666', marginBottom: '4px' }}>
+                <div>{issue.title}</div>
+                <div>
                   {issue.issueId} | Project: {issue.projectId}
                   {issue.assignedTo && ` | Assigned: ${issue.assignedTo}`}
                 </div>
                 <div>
-                  <span style={badgeStyle(statusColors[issue.status] || '#999')}>{issue.status}</span>
-                  <span style={badgeStyle(priorityColors[issue.priority] || '#999')}>{issue.priority}</span>
-                  <span style={badgeStyle('#7f8c8d')}>{issue.severity}</span>
+                  <span>{issue.status}</span>
+                  <span>{issue.priority}</span>
+                  <span>{issue.severity}</span>
                 </div>
               </div>
-              <div style={{ display: 'flex', gap: '6px' }}>
+              <div>
                 <button
                   data-testid="edit-task-btn"
                   onClick={() => handleEdit(issue)}
-                  style={{ padding: '4px 10px', background: '#3498db', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontSize: '12px' }}
                 >
                   Edit
                 </button>
@@ -267,7 +249,6 @@ function DashboardPage() {
                   <button
                     data-testid="delete-task-btn"
                     onClick={() => handleDelete(issue._id)}
-                    style={{ padding: '4px 10px', background: '#e74c3c', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontSize: '12px' }}
                   >
                     Delete
                   </button>
